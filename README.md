@@ -40,60 +40,88 @@ Eğitim sürecinde inceleyebileceğiniz bazı araçlar:
 
 ---
 
+## 📂 Proje Yapısı (Project Structure)
+Laboratuvar ortamını oluşturan temel bileşenler:
+
+- **`logs/`**: Simüle edilmiş ham log dosyaları (auth.log, access.log).
+- **`scripts/`**: Log üretim ve saldırı simülasyon scriptleri.
+- **`infrastructure/`**: Docker tabanlı SIEM kurulum (ELK Stack) dosyaları.
+- **`01-05/`**: Eğitim müfredatına ait teorik ve pratik dokümanlar.
+
+---
+
+## 🚀 Hızlı Başlangıç (Quick Start)
+Laboratuvarı ayağa kaldırmak için şu adımları izleyin:
+
+1. **Log Simülatörünü Çalıştırın:**
+   ```bash
+   python scripts/log_simulator.py
+   ```
+   *Bu komut `logs/` dizini altında taze güvenlik olayları üretir.*
+
+2. **SIEM Altyapısını Başlatın (Docker Gereklidir):**
+   ```bash
+   cd infrastructure
+   docker-compose up -d
+   ```
+   *Elasticsearch, Logstash ve Kibana servisleri hazır hale gelecektir.*
+
+---
+
+## 🧪 Laboratuvar Deneyleri (Lab Experiments)
+
+### Deney 1: Brute-Force Saldırı Analizi
+**Hedef:** Başarısız giriş denemelerini tespit edip bir korelasyon kuralı oluşturmak.
+
+1. `scripts/log_simulator.py` üzerinden bir brute-force saldırısı simüle edin.
+2. `logs/auth.log` dosyasını inceleyerek saldırgan IP'sini tespit edin.
+3. SIEM üzerinde (veya manuel olarak) "1 dakika içinde 5'ten fazla başarısız giriş" alarmı kurgulayın.
+
+---
+
 ## 🏢 SOC Operasyonları ve Rolleri
 Bir SOC (Security Operations Center) ekibi genellikle katmanlı bir yapıdadır:
 
 1.  **Tier 1 (Triage Analisti):** Alarmları izler, gerçek saldırıları yanlış alarmlardan (false positive) ayırt eder.
 2.  **Tier 2 (Olay Müdahale Uzmanı):** Doğrulanmış saldırıları derinlemesine inceler, tehdidi izole eder ve temizler.
 3.  **Tier 3 (Tehdit Avcısı / Hunter):** SIEM'in yakalayamadığı gizli tehditleri bulmak için proaktif olarak sistemleri tarar.
-4.  **SOC Yöneticisi:** Tüm operasyon süreçlerini koordine eder ve raporlar.
 
 ---
 
 ## 🏗️ Detection Engineering (Tespit Mühendisliği)
 Saldırıları tespit etmek sadece SIEM kurmakla bitmez. Tehditleri kodla ifade etmek gerekir:
 
--   **Sigma Rules:** Her türlü SIEM sistemine dönüştürülebilen ortak kural formatıdır (Logların logudur).
--   **YARA:** Dosya ve bellek tabanlı zararlı yazılım tespiti için kullanılır.
--   **KQL (Kusto Query Language):** Microsoft Sentinel gibi araçlarda veri sorgulama dilidir.
+-   **Sigma Rules:** SIEM sisteminden bağımsız ortak kural formatı.
+-   **YARA:** Dosya ve bellek tabanlı zararlı yazılım tespiti.
 
 ---
 
 ## 🚑 Olay Müdahale (Incident Response) Akışı
 Bir siber olay anında takip edilen standart adımlar (SANS PICERL):
-1.  **Preparation (Hazırlık):** Araç ve prosedürlerin hazır olması.
-2.  **Identification (Tespit):** Saldırının teşhis edilmesi.
-3.  **Containment (Kısıtlama):** Saldırının yayılmasının önlenmesi.
-4.  **Eradication (Temizleme):** Tehdidin sistemden atılması.
-5.  **Recovery (Kurtarma):** Sistemlerin normale döndürülmesi.
-6.  **Lessons Learned (Öğrenilen Dersler):** Gelecek saldırılar için raporlama.
+1. **Preparation** | 2. **Identification** | 3. **Containment** | 4. **Eradication** | 5. **Recovery** | 6. **Lessons Learned**
 
 ---
 
 ## 🗺️ SOC Analisti Yol Haritası (Roadmap)
-SIEM dünyasına giriş yapmak isteyenler için adım adım plan:
--   [ ] **Networking:** TCP/IP, DNS, HTTP protokollerini öğren.
--   [ ] **OS Fundamentals:** Linux ve Windows komut satırına hakim ol.
--   [ ] **Log Analizi:** Wireshark ve Event Viewer gibi araçları kullan.
--   [ ] **SIEM Pratiği:** Wazuh veya Elastic Stack kurup kendi loglarını analiz et.
--   [ ] **Blue Team Labs:** [LetsDefend](https://letsdefend.io), [TryHackMe Blue Team](https://tryhackme.com) gibi platformlarda pratik yap.
+- [ ] **Networking:** TCP/IP, DNS, HTTP öğren.
+- [ ] **OS Fundamentals:** Linux/Windows CLI öğren.
+- [ ] **Log Analizi:** Wireshark ve Event Viewer kullan.
+- [ ] **SIEM Pratiği:** Kendi SIEM laboratuvarını yönet.
 
 ---
 
 ## 📖 Eğitim Müfredatı (Repo İçeriği)
-1. **[Bölüm 1: Log Kaynakları ve Protokoller (Syslog, SNMP, WMI)](./01-Log-Kaynaklari-ve-Protokoller/README.md)**
-2. **[Bölüm 2: Log Normalleştirme ve Ayrıştırma (Parsing)](./02-Log-Normallestirme-ve-Ayristirma/README.md)**
-3. **[Bölüm 3: Korelasyon Kuralı Yazma (Rule Engine)](./03-Korelasyon-Kurali-Yazma/README.md)**
-4. **[Bölüm 4: Tehdit İstihbaratı ve IOC (Indicator of Compromise) Entegrasyonu](./04-Tehdit-Istihbarati-ve-IOC-Entegrasyonu/README.md)**
+1. **[Bölüm 1: Log Kaynakları ve Protokoller](./01-Log-Kaynaklari-ve-Protokoller/README.md)**
+2. **[Bölüm 2: Log Normalleştirme ve Ayrıştırma](./02-Log-Normallestirme-ve-Ayristirma/README.md)**
+3. **[Bölüm 3: Korelasyon Kuralı Yazma](./03-Korelasyon-Kurali-Yazma/README.md)**
+4. **[Bölüm 4: Tehdit İstihbaratı ve IOC](./04-Tehdit-Istihbarati-ve-IOC-Entegrasyonu/README.md)**
 5. **[Bölüm 5: Dashboards ve Görselleştirme](./05-Dashboards-ve-Gorsellestirme/README.md)**
 
 ---
 
 ## 🤝 Katkıda Bulunma
-Bu proje bir **Multi-Disciplinary Systems Designer** yaklaşımıyla, sistemlerin optimizasyonu ve siber güvenlik entegrasyonu üzerine sürekli geliştirilmektedir. Katkı sunmak için *pull request* gönderebilirsiniz.
+Katkı sunmak için *pull request* gönderebilirsiniz.
 
 ---
 **Prepared by:** [Bahattin Yunus Çetin](https://github.com/Yunus-Cetin)  
 *Founder of Anka Silicon Dynamics | AI & Industrial Optimization*
-
----
