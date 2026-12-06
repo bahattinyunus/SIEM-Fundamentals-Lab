@@ -125,3 +125,7 @@ Katkı sunmak için *pull request* gönderebilirsiniz.
 ---
 **Prepared by:** [Bahattin Yunus Çetin](https://github.com/Yunus-Cetin)  
 *Founder of Anka Silicon Dynamics | AI & Industrial Optimization*
+
+<p align="center">
+  <sub>Design by <strong>Arat Dynamics</strong></sub>
+</p>
